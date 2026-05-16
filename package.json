@@ -1,0 +1,35 @@
+{
+  "name": "cypress-mini-shop-tests",
+  "version": "1.0.0",
+  "description": "Modular Cypress test suite for Cypress Mini Shop e-commerce app",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run",
+    "test:auth": "npx cypress run --spec 'cypress/e2e/auth/**/*.cy.js'",
+    "test:dashboard": "npx cypress run --spec 'cypress/e2e/dashboard/**/*.cy.js'",
+    "test:parallel": "concurrently \"npm run test:auth\" \"npm run test:dashboard\"",
+    "test:report": "npx cypress run --reporter mochawesome --reporter-options reportDir=cypress/reports,overwrite=false,html=true,json=true",
+    "prereport": "rm -rf cypress/reports",
+    "merge-reports": "npx mochawesome-merge cypress/reports/*.json > cypress/reports/combined-report.json",
+    "generate-report": "npx marge cypress/reports/combined-report.json -f report -o cypress/reports",
+    "report": "npm run prereport && npm run test:report && npm run merge-reports && npm run generate-report",
+    "start": "node server.js",
+    "cypress:open": "npx cypress open"
+  },
+  "author": "",
+  "license": "ISC",
+  "keywords": [
+    "cypress",
+    "testing",
+    "e2e",
+    "automation"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "cypress": "^14.5.4",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^4.4.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "pdfkit": "^0.13.0"
+  }
+}

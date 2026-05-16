@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Mouse",
+    "price": 29.99,
+    "category": "Electronics"
+  },
+  {
+    "id": 2,
+    "name": "Mechanical Keyboard",
+    "price": 79.99,
+    "category": "Electronics"
+  },
+  {
+    "id": 3,
+    "name": "USB-C Hub",
+    "price": 45.00,
+    "category": "Accessories"
+  }
+]

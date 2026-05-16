@@ -1,0 +1,125 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-16T10:53:29.518Z",
+    "end": "2026-05-16T10:53:31.496Z",
+    "duration": 1978,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "720e8bbb-a04e-4e95-8954-c3333e62e1b8",
+      "title": "",
+      "fullFile": "cypress/e2e/dashboard/add-product.cy.js",
+      "file": "cypress/e2e/dashboard/add-product.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e57bcb33-bcb5-4705-8b0b-94653c7bbdbd",
+          "title": "Add Product Flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add a new product successfully",
+              "fullTitle": "Add Product Flow should add a new product successfully",
+              "timedOut": null,
+              "duration": 1268,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.addProduct('Gaming Headset', '59.99');\ncy.wait('@addProduct');\n// Assert success message or product appears in list\ncy.get('.success-message').should('contain', 'Product added');",
+              "err": {},
+              "uuid": "c7af4f8c-48ef-4bdf-8716-e90609863206",
+              "parentUUID": "e57bcb33-bcb5-4705-8b0b-94653c7bbdbd",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should display the new product in the product list after adding",
+              "fullTitle": "Add Product Flow should display the new product in the product list after adding",
+              "timedOut": null,
+              "duration": 680,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.addProduct('Bluetooth Speaker', '35.00');\ncy.intercept('GET', '/api/products', {\n  body: [{\n    id: 1,\n    name: 'Wireless Mouse',\n    price: 29.99,\n    category: 'Electronics'\n  }, {\n    id: 2,\n    name: 'Mechanical Keyboard',\n    price: 79.99,\n    category: 'Electronics'\n  }, {\n    id: 3,\n    name: 'USB-C Hub',\n    price: 45.00,\n    category: 'Accessories'\n  }, {\n    id: 5,\n    name: 'Bluetooth Speaker',\n    price: 35.00,\n    category: 'Electronics'\n  }]\n}).as('getUpdatedProducts');\ncy.visit('/dashboard');\ncy.wait('@getUpdatedProducts');\ncy.get('.product-table').should('contain', 'Bluetooth Speaker');",
+              "err": {},
+              "uuid": "d9c9291c-c97d-4c65-9751-20fd3db450a2",
+              "parentUUID": "e57bcb33-bcb5-4705-8b0b-94653c7bbdbd",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c7af4f8c-48ef-4bdf-8716-e90609863206",
+            "d9c9291c-c97d-4c65-9751-20fd3db450a2"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1948,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

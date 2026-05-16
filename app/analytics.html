@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Cypress Mini Shop</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; }
+    nav { background: #333; padding: 15px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; }
+    .container { max-width: 800px; margin: 30px auto; padding: 20px; }
+    h2 { margin-bottom: 20px; color: #333; }
+    .analytics-card { display: inline-block; background: white; padding: 25px; margin: 10px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); min-width: 180px; text-align: center; }
+    .analytics-card h3 { color: #666; font-size: 14px; margin-bottom: 8px; }
+    .analytics-card .value { font-size: 28px; font-weight: bold; color: #0066cc; }
+    .top-category { background: #fff3e0; padding: 15px; border-radius: 4px; margin-top: 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/products">Add Product</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/login">Logout</a>
+  </nav>
+  <div class="container">
+    <h2>Analytics Overview</h2>
+    <div id="analyticsCards">
+      <div class="analytics-card">
+        <h3>Total Sales</h3>
+        <div class="value" id="totalSales">--</div>
+      </div>
+      <div class="analytics-card">
+        <h3>Total Orders</h3>
+        <div class="value" id="totalOrders">--</div>
+      </div>
+      <div class="analytics-card">
+        <h3>Conversion Rate</h3>
+        <div class="value" id="conversionRate">--</div>
+      </div>
+    </div>
+    <div class="top-category" id="topCategory">Top Category: --</div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      window.location.href = '/login';
+    }
+
+    fetch('/api/analytics')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('totalSales').textContent = data.totalSales;
+        document.getElementById('totalOrders').textContent = data.totalOrders;
+        document.getElementById('conversionRate').textContent = data.conversionRate + '%';
+        document.getElementById('topCategory').textContent = 'Top Category: ' + data.topCategory;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

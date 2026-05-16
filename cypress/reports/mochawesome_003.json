@@ -1,0 +1,144 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-16T10:53:32.268Z",
+    "end": "2026-05-16T10:53:38.206Z",
+    "duration": 5938,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "063f16a0-612c-46c1-bed9-361a36cbf632",
+      "title": "",
+      "fullFile": "cypress/e2e/dashboard/flaky-test.cy.js",
+      "file": "cypress/e2e/dashboard/flaky-test.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5bbb5166-060b-4864-b8a0-856dab040aee",
+          "title": "Flaky Test - Timing Issues Demo & Fix",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "FLAKY - does not wait for slow API (demonstrates timing issue)",
+              "fullTitle": "Flaky Test - Timing Issues Demo & Fix FLAKY - does not wait for slow API (demonstrates timing issue)",
+              "timedOut": null,
+              "duration": 717,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('GET', '/api/products', {\n  fixture: 'products.json',\n  delay: 3000 // Simulate a 3-second slow API\n}).as('getProductsSlow');\ncy.visit('/dashboard');\n// ❌ Without cy.wait(), this assertion runs before the API responds\n// The DOM hasn't rendered the product data yet\n// Uncommenting the line below would cause intermittent failures:\n// cy.get('.product-table').should('contain', 'Wireless Mouse');\n// Instead, we demonstrate the issue by checking the loading state\ncy.get('.loading-spinner').should('be.visible');",
+              "err": {},
+              "uuid": "838da18c-01d8-419c-9a58-b81b28ba20d6",
+              "parentUUID": "5bbb5166-060b-4864-b8a0-856dab040aee",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "STABLE - waits for API response before asserting (fixed version)",
+              "fullTitle": "Flaky Test - Timing Issues Demo & Fix STABLE - waits for API response before asserting (fixed version)",
+              "timedOut": null,
+              "duration": 3073,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('GET', '/api/products', {\n  fixture: 'products.json',\n  delay: 3000 // Same slow API\n}).as('getProductsSlow');\ncy.visit('/dashboard');\n// ✅ Fix 1: Wait for the intercepted API call to complete\ncy.wait('@getProductsSlow');\n// ✅ Fix 2: Use .should() which automatically retries until timeout\ncy.get('.product-table', {\n  timeout: 10000\n}).should('be.visible');\ncy.get('.product-table').should('contain', 'Wireless Mouse');\ncy.get('.product-table').should('contain', 'Mechanical Keyboard');",
+              "err": {},
+              "uuid": "3f96269a-cf85-457d-b3ac-4c2226e9396a",
+              "parentUUID": "5bbb5166-060b-4864-b8a0-856dab040aee",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "STABLE - uses extended timeout and should() retry strategy",
+              "fullTitle": "Flaky Test - Timing Issues Demo & Fix STABLE - uses extended timeout and should() retry strategy",
+              "timedOut": null,
+              "duration": 2078,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('GET', '/api/products', {\n  fixture: 'products.json',\n  delay: 2000\n}).as('getProductsDelayed');\ncy.visit('/dashboard');\n// .should() retries automatically until the assertion passes or times out\n// Setting a longer timeout accounts for the API delay\ncy.get('.product-table', {\n  timeout: 10000\n}).should('contain', 'Wireless Mouse').and('contain', 'Mechanical Keyboard').and('contain', 'USB-C Hub');",
+              "err": {},
+              "uuid": "6e9bc0f3-82be-4746-8c5b-4f11e8ba3d52",
+              "parentUUID": "5bbb5166-060b-4864-b8a0-856dab040aee",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "838da18c-01d8-419c-9a58-b81b28ba20d6",
+            "3f96269a-cf85-457d-b3ac-4c2226e9396a",
+            "6e9bc0f3-82be-4746-8c5b-4f11e8ba3d52"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5868,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "charts": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
